@@ -56,6 +56,15 @@ export default async function MandoLayout({ children }: { children: React.ReactN
     ...(supervisor || role === "lawyer_pro" || role === "accountant_pro" ? [{ href: "/mando/marcas-inapi", label: "Marcas INAPI", short: "Marcas", icon: "documento", group: "operacion", bottom: false } as NavItem] : []),
     ...(supervisor ? [{ href: "/mando/agentes", label: "Operación de agentes", short: "Agentes", icon: "control", group: "operacion", bottom: false } as NavItem] : []),
     ...(supervisor ? [{ href: "/mando/laboratorio", label: "Laboratorio de IA", short: "IA", icon: "novedades", group: "operacion", bottom: false } as NavItem] : []),
+    { href: "/mando/insolvencia", label: "Insolvencia (Ley 20.720)", short: "Insolvencia", icon: "casos", group: "operacion", bottom: false },
+    ...(supervisor
+      ? ([
+          { href: "/mando/enjambre", label: "Enjambre · computador y habilidades", short: "Enjambre", icon: "control", group: "operacion", bottom: false },
+          { href: "/mando/buscador", label: "Buscador legal", short: "Buscador", icon: "documento", group: "operacion", bottom: false },
+          { href: "/mando/pruebas", label: "Sala de pruebas", short: "Pruebas", icon: "control", group: "operacion", bottom: false },
+          { href: "/mando/accesos", label: "Accesos a empresas", short: "Accesos", icon: "clave", group: "operacion", bottom: false },
+        ] as NavItem[])
+      : []),
     { href: "/mando/catalogo", label: "Catálogo y precios", short: "Catálogo", icon: "contabilidad", group: "configuracion", bottom: false },
     { href: "/mando/planes", label: "Planes", short: "Planes", icon: "pagos", group: "configuracion", bottom: false },
     { href: "/mando/remuneraciones", label: "Parámetros de remuneraciones", short: "Sueldos", icon: "contabilidad", group: "configuracion", bottom: false },
