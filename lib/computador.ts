@@ -90,15 +90,33 @@ export async function copiarDocumentos(sb: SupabaseClient, caseId: string, yaCop
 }
 
 export async function subirArchivo(bytes: Uint8Array, nombre: string, mime: string): Promise<string | null> {
+  return (await subirArchivoDetalle(bytes, nombre, mime)).id;
+}
+
+// Igual que subirArchivo, pero devuelve el motivo del rechazo (código HTTP y mensaje de la API, sin la clave).
+export async function subirArchivoDetalle(bytes: Uint8Array, nombre: string, mime: string): Promise<{ id: string | null; error: string | null }> {
   const form = new FormData();
   form.append("file", new Blob([bytes as unknown as BlobPart], { type: mime || "application/octet-stream" }), nombre);
   try {
     const res = await fetch(`${API}/files`, { method: "POST", headers: cabeceras({ "anthropic-beta": BETA_FILES }), body: form, signal: AbortSignal.timeout(30_000) });
-    const j = (await res.json().catch(() => null)) as { id?: string } | null;
-    return res.ok && j?.id ? j.id : null;
-  } catch {
-    return null;
+    const j = (await res.json().catch(() => null)) as { id?: string; error?: { type?: string; message?: string } } | null;
+    if (res.ok && j?.id) return { id: j.id, error: null };
+    return { id: null, error: explicarErrorApi(res.status, j?.error?.type, j?.error?.message) };
+  } catch (e) {
+    return { id: null, error: `Sin respuesta de la API: ${(e as Error).message}`.slice(0, 300) };
   }
+}
+
+export function explicarErrorApi(status: number, tipo?: string, mensaje?: string): string {
+  const m = (mensaje ?? "").replace(/sk-ant-[\w-]+/g, "[clave]").slice(0, 300);
+  const pista =
+    status === 401 ? "La clave ANTHROPIC_API_KEY no es válida o fue revocada." :
+    status === 403 ? "La clave no tiene permiso para esta función (revisa el espacio de trabajo o la organización en la consola de Claude)." :
+    status === 404 ? "La función no está disponible para esta cuenta." :
+    status === 429 ? "Límite de uso alcanzado; reintenta en unos minutos." :
+    /credit|balance|billing/i.test(m) ? "La cuenta no tiene saldo: carga créditos en la consola de Claude (Billing)." :
+    status >= 500 ? "Falla temporal de Anthropic; reintenta." : "";
+  return `HTTP ${status}${tipo ? ` · ${tipo}` : ""}${m ? ` · ${m}` : ""}${pista ? ` → ${pista}` : ""}`;
 }
 
 // Archivos que el agente creó en su computador → expediente del caso, como documentos INTERNOS (borradores).
@@ -152,8 +170,8 @@ export async function sincronizarHabilidades(sb: SupabaseClient): Promise<Result
       const url = skillId ? `${API}/skills/${encodeURIComponent(skillId)}/versions` : `${API}/skills`;
       if (skillId) form.delete("display_title");
       const res = await fetch(url, { method: "POST", headers: cabeceras(), body: form, signal: AbortSignal.timeout(45_000) });
-      const j = (await res.json().catch(() => null)) as { id?: string; skill_id?: string; version?: string; latest_version?: string; error?: { message?: string } } | null;
-      if (!res.ok || !j) { out.push({ nombre: p.nombre, estado: "error", detalle: `${res.status} ${j?.error?.message ?? ""}`.trim().slice(0, 200) }); continue; }
+      const j = (await res.json().catch(() => null)) as { id?: string; skill_id?: string; version?: string; latest_version?: string; error?: { type?: string; message?: string } } | null;
+      if (!res.ok || !j) { out.push({ nombre: p.nombre, estado: "error", detalle: explicarErrorApi(res.status, j?.error?.type, j?.error?.message) }); continue; }
       const id = skillId ?? j.id ?? "";
       const version = j.version ?? j.latest_version ?? "";
       const { error } = await sb.rpc("agente_habilidad_guardar", { p_nombre: p.nombre, p_skill: id, p_version: String(version), p_huella: p.huella });
@@ -198,8 +216,9 @@ export async function probarComputador(sb: SupabaseClient, modelo: string): Prom
 
   // 1) Subir archivo de prueba.
   const csv = "concepto;monto\nventas;1.250.000\ncompras;830.000\narriendo;300.000\n";
-  const fileId = await subirArchivo(new TextEncoder().encode(csv), "prueba_enqora.csv", "text/csv");
-  if (!paso("Subir archivo al computador (Files API)", !!fileId, fileId ? `Archivo ${fileId}.` : "La API de archivos rechazó la subida.")) return { pasos, ms: Date.now() - t0 };
+  const subida = await subirArchivoDetalle(new TextEncoder().encode(csv), "prueba_enqora.csv", "text/csv");
+  const fileId = subida.id;
+  if (!paso("Subir archivo al computador (Files API)", !!fileId, fileId ? `Archivo ${fileId}.` : `La API de archivos rechazó la subida: ${subida.error}`)) return { pasos, ms: Date.now() - t0 };
 
   // 2) Habilidades disponibles para la prueba (una propia, si ya se subieron, más xlsx de Anthropic).
   const { data: hab } = await sb.from("agente_habilidades").select("nombre, skill_id").eq("nombre", "enqora-documentos-contables").maybeSingle();
