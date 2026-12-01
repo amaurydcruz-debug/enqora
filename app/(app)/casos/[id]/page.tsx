@@ -1064,9 +1064,9 @@ export default async function CasePage({
           status: <span className="status status-gold">Servicio ENQORA</span>,
           content: (
             <div className="upload-row">
-              <Link className="btn btn-gold btn-inline btn-sm" href={`/mando/operar?empresa=${c.company_id}&destino=/remuneraciones`}>Operar remuneraciones</Link>
-              <Link className="btn btn-ghost btn-inline btn-sm" href={`/mando/operar?empresa=${c.company_id}&destino=/laboral`}>Ley Karin</Link>
-              <Link className="btn btn-ghost btn-inline btn-sm" href={`/mando/operar?empresa=${c.company_id}&destino=/laboral/reglamento`}>Reglamento interno</Link>
+              <a className="btn btn-gold btn-inline btn-sm" href={`/mando/operar?empresa=${c.company_id}&destino=/remuneraciones`}>Operar remuneraciones</a>
+              <a className="btn btn-ghost btn-inline btn-sm" href={`/mando/operar?empresa=${c.company_id}&destino=/laboral`}>Ley Karin</a>
+              <a className="btn btn-ghost btn-inline btn-sm" href={`/mando/operar?empresa=${c.company_id}&destino=/laboral/reglamento`}>Reglamento interno</a>
             </div>
           ),
         } satisfies AccordionItem]

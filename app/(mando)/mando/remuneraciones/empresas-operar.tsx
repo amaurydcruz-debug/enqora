@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { todayCL } from "@/lib/pricing";
 import { createClient } from "@/lib/supabase/server";
 
@@ -34,8 +33,8 @@ export async function EmpresasOperar() {
                 <small>{e.trabajadores} trabajador(es) activos · novedades de {periodo}: {e.novedades}{e.solicitudes ? ` · ${e.solicitudes} solicitud(es) abiertas` : ""}</small>
               </span>
               <div className="upload-row">
-                <Link className="btn btn-gold btn-inline btn-sm" href={`/mando/operar?empresa=${e.id}&destino=/remuneraciones`}>Operar remuneraciones</Link>
-                <Link className="btn btn-ghost btn-inline btn-sm" href={`/mando/operar?empresa=${e.id}&destino=/laboral`}>Laboral</Link>
+                <a className="btn btn-gold btn-inline btn-sm" href={`/mando/operar?empresa=${e.id}&destino=/remuneraciones`}>Operar remuneraciones</a>
+                <a className="btn btn-ghost btn-inline btn-sm" href={`/mando/operar?empresa=${e.id}&destino=/laboral`}>Laboral</a>
               </div>
             </li>
           ))}
