@@ -43,7 +43,7 @@ export default async function AccesosPage() {
 
       {actual ? (
         <section className="card">
-          <p>Ahora mismo estás operando una empresa. <Link href="/mando/operar?salir=1" className="btn btn-gold btn-inline btn-sm">Dejar de operar</Link></p>
+          <p>Ahora mismo estás operando una empresa. <a href="/mando/operar?salir=1" className="btn btn-gold btn-inline btn-sm">Dejar de operar</a></p>
         </section>
       ) : null}
 
