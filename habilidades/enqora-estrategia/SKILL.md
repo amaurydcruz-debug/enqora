@@ -6,7 +6,7 @@ description: Método de ENQORA para ordenar alternativas y proponer la ruta de t
 # Estrategia ENQORA
 
 ## Programa
-`matriz_decision.py` (búscalo con `find /mnt/skills -name matriz_decision.py`): recibe un JSON con criterios, pesos y puntajes de 1 a 5 por alternativa, calcula el puntaje ponderado, el orden y si el ganador cambia al mover cada peso ±20% (sensibilidad). Entrega JSON y un Excel.
+`matriz_decision.py` (búscalo con `find / -path '*skills*' -name matriz_decision.py 2>/dev/null | head -1`): recibe un JSON con criterios, pesos y puntajes de 1 a 5 por alternativa, calcula el puntaje ponderado, el orden y si el ganador cambia al mover cada peso ±20% (sensibilidad). Entrega JSON y un Excel.
 ```json
 {"criterios": {"costo": 0.3, "riesgo": 0.3, "plazo": 0.2, "caja": 0.2},
  "alternativas": {"Mantener régimen": {"costo": 4, "riesgo": 4, "plazo": 5, "caja": 2},

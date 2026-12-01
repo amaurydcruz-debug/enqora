@@ -11,7 +11,7 @@ Todo lo que produces es una **propuesta**: una persona del equipo la revisa ante
 ## 1. Inventario (siempre primero)
 1. Lee los antecedentes del caso (JSON del mensaje): empresa, relato, servicio, documentos, aprendizajes y novedades verificadas.
 2. Revisa los archivos del caso en tu directorio de trabajo. Ejecuta:
-   `python "$(find /mnt/skills -name inventario.py | head -1)" .` si tienes la habilidad de documentos contables; si no, `ls -la` y abre cada archivo.
+   `python "$(find / -path '*skills*' -name inventario.py 2>/dev/null | head -1)" .` si tienes la habilidad de documentos contables; si no, `ls -la` y abre cada archivo.
 3. Anota qué datos tienes y cuáles faltan. Lo que falte se pide al cliente con preguntas concretas, sin tecnicismos.
 
 ## 2. Hipótesis y ruta

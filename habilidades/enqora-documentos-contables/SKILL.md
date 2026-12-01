@@ -6,7 +6,7 @@ description: Lectura y cuadratura de documentos contables y tributarios chilenos
 # Documentos contables ENQORA
 
 Programas listos (Python 3, sin internet). Ejecútalos con `python <ruta>/scripts/<programa>.py ...`.
-Para encontrar la carpeta: `find /mnt/skills -name inventario.py`.
+Para encontrar la carpeta: `find / -path '*skills*' -name inventario.py 2>/dev/null | head -1`.
 
 | Programa | Qué hace | Uso |
 | --- | --- | --- |
