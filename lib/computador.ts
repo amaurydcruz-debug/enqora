@@ -230,7 +230,7 @@ export async function probarComputador(sb: SupabaseClient, modelo: string): Prom
   const messages: { role: "user" | "assistant"; content: unknown }[] = [{
     role: "user",
     content: [
-      { type: "text", text: "Prueba técnica de ENQORA. En tu computador: (1) lee el CSV prueba_enqora.csv (separador ';', montos con punto de miles) con Python; (2) suma la columna monto; (3) crea el archivo resultado_prueba.txt con el texto 'TOTAL=<suma>' sin separadores de miles; (4) responde solo 'listo TOTAL=<suma>'." + (hab ? " (5) Además ejecuta `find /mnt/skills -name inventario.py` y menciona si existe." : "") },
+      { type: "text", text: "Prueba técnica de ENQORA. En tu computador: (1) lee el CSV prueba_enqora.csv (separador ';', montos con punto de miles) con Python; (2) suma la columna monto; (3) crea el archivo resultado_prueba.txt con el texto 'TOTAL=<suma>' sin separadores de miles; (4) responde solo 'listo TOTAL=<suma>'." + (hab ? " (5) Además ejecuta `find / -path '*skills*' -name inventario.py 2>/dev/null | head -1` y responde 'habilidad=<ruta>' o 'habilidad=no'." : "") },
       { type: "container_upload", file_id: fileId },
     ],
   }];
@@ -261,7 +261,7 @@ export async function probarComputador(sb: SupabaseClient, modelo: string): Prom
   }
   const suma = 1_250_000 + 830_000 + 300_000;
   paso("Ejecutar Python en el contenedor", texto.includes(String(suma)), texto.includes(String(suma)) ? `Contenedor ${contenedor}. Respuesta: ${texto.trim().slice(0, 160)}` : `El resultado no trae ${suma}. Respuesta: ${texto.trim().slice(0, 200) || "(vacía)"}`);
-  if (hab) paso("Habilidad visible dentro del computador", /inventario\.py/.test(texto) && !/no existe/i.test(texto), texto.trim().slice(0, 200));
+  if (hab) paso("Habilidad visible dentro del computador", /habilidad=\S*inventario\.py/.test(texto), (/habilidad=\S+/.exec(texto)?.[0] ?? texto.trim()).slice(0, 200));
 
   // 4) Traer el archivo creado.
   const ids = archivosCreados(bloques);

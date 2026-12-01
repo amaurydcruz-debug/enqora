@@ -5,7 +5,7 @@ description: Cierre contable mensual y anual de pymes chilenas en ENQORA - revis
 
 # Cierre contable ENQORA
 
-## Programas (`scripts/`, búscalos con `find /mnt/skills -name balance_comprobacion.py`)
+## Programas (`scripts/`, búscalos con `find / -path '*skills*' -name balance_comprobacion.py 2>/dev/null | head -1`)
 | Programa | Qué hace | Uso |
 | --- | --- | --- |
 | `balance_comprobacion.py` | Desde un libro diario (CSV o Excel con fecha, cuenta, debe, haber) verifica que cada asiento y el total cuadren y arma el balance de comprobación por cuenta, marcando saldos contrarios a la naturaleza de la cuenta | `python balance_comprobacion.py diario.xlsx --salida balance.xlsx` |

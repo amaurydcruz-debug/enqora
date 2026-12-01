@@ -8,7 +8,7 @@ import zipfile
 ruta = sys.argv[1] if len(sys.argv) > 1 else "."
 filas = []
 for base, _, archivos in os.walk(ruta):
-    if "/." in base or base.startswith("/mnt/skills"):
+    if "/." in base or base.startswith(("/mnt/skills", "/skills")):
         continue
     for a in sorted(archivos):
         p = os.path.join(base, a)

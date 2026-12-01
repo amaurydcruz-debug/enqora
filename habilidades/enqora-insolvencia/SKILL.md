@@ -25,7 +25,7 @@ Convenios con Tesorería o el SII (y condonaciones vigentes: verificar en tgr.cl
 | Renegociación de la persona deudora | Personas (también quienes emiten boletas de honorarios) con dos o más obligaciones vencidas por más de 90 días, de obligaciones diversas, por más de 80 UF, sin demanda de liquidación o ejecutiva notificada | Administrativa y gratuita ante la Superir |
 | Procedimientos ordinarios | Empresas que no son micro ni pequeñas | Reorganización o liquidación ordinaria |
 
-Programa: `python "$(find /mnt/skills -name evaluar_rutas.py | head -1)" datos.json` entrega, por ruta, «probable», «por verificar» o «no aplica» con los motivos. Formato:
+Programa: `python "$(find / -path '*skills*' -name evaluar_rutas.py 2>/dev/null | head -1)" datos.json` entrega, por ruta, «probable», «por verificar» o «no aplica» con los motivos. Formato:
 ```json
 {"tipo": "empresa", "ingresos_uf_12m": 1800, "trabajadores": 4, "sigue_operando": false,
  "deudas": [{"acreedor": "Banco A", "monto_uf": 320, "dias_vencida": 140}],

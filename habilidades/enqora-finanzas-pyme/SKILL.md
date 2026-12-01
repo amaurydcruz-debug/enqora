@@ -5,7 +5,7 @@ description: Proyecciones financieras para pymes chilenas en el computador del a
 
 # Finanzas pyme ENQORA
 
-Programas en `scripts/` (búscalos con `find /mnt/skills -name flujo_caja.py`). Entregan JSON en pantalla y un Excel con el detalle.
+Programas en `scripts/` (búscalos con `find / -path '*skills*' -name flujo_caja.py 2>/dev/null | head -1`). Entregan JSON en pantalla y un Excel con el detalle.
 
 ## flujo_caja.py
 Entrada: un JSON con los supuestos (todos en pesos chilenos, mensuales):
